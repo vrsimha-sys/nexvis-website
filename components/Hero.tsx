@@ -5,9 +5,12 @@ import Image from "next/image";
 
 export default function Hero() {
     
-  const [selectedModal, setSelectedModal] = useState<string | null>(null);
+  type CardTitle = "Product Engineering" | "Technology Innovation" | "Digital Transformation";
+  type ModalKey = CardTitle | "Contact";
 
-  const cardDetails = {
+  const [selectedModal, setSelectedModal] = useState<ModalKey | null>(null);
+
+  const cardDetails: Record<CardTitle, { icon: string; details: string[] }> = {
     "Product Engineering": {
       icon: "⚙️",
       details: [
@@ -40,7 +43,7 @@ export default function Hero() {
     }
   };
 
-  const cards = [
+  const cards: Array<{ icon: string; title: CardTitle; description: string }> = [
     {
       icon: "⚙️",
       title: "Product Engineering",
