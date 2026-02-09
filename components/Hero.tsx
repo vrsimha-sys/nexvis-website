@@ -5,7 +5,7 @@ import Image from "next/image";
 
 export default function Hero() {
     
-  const [selectedModal, setSelectedModal] = useState(null);
+  const [selectedModal, setSelectedModal] = useState<string | null>(null);
 
   const cardDetails = {
     "Product Engineering": {
